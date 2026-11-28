@@ -1,0 +1,29 @@
+{
+  "id": "okbd5qqwsr",
+  "accessMode": "external",
+  "authentication": {
+    "signup": "open",
+    "authenticationMethods": {
+      "emailSignIn": true,
+      "googleSignIn": false,
+      "sso": false
+    }
+  },
+  "pwaSettings": {
+    "enabled": true,
+    "appIconUrl": "https://images.fillout.com/orgid-896305/flowpublicid-okbd5qqwsr/pwa/f9eede68da56d467/source-cb57e97d80d6b7a491a9090a3c7e3d67",
+    "icons": {
+      "icon192Url": "https://images.fillout.com/orgid-896305/flowpublicid-okbd5qqwsr/pwa/f9eede68da56d467/icon-192.png",
+      "icon512Url": "https://images.fillout.com/orgid-896305/flowpublicid-okbd5qqwsr/pwa/f9eede68da56d467/icon-512.png",
+      "appleTouchIconUrl": "https://images.fillout.com/orgid-896305/flowpublicid-okbd5qqwsr/pwa/f9eede68da56d467/apple-touch-icon.png",
+      "favicon32Url": "https://images.fillout.com/orgid-896305/flowpublicid-okbd5qqwsr/pwa/f9eede68da56d467/favicon-32.png"
+    },
+    "backgroundColor": "#000000"
+  },
+  "seoSettings": {
+    "title": "Daily task tracker",
+    "description": "Track every movement in daily life .",
+    "thumbnailUrl": "https://images.fillout.com/orgid-896305/flowpublicid-okbd5qqwsr/widgetid-default/7uw99cLw3YVih5dKojbAyB/app-thumb.png",
+    "faviconUrl": "https://images.fillout.com/orgid-896305/flowpublicid-okbd5qqwsr/widgetid-default/3tkot356JhER4TmQieiMFq/app-icons.png"
+  }
+}

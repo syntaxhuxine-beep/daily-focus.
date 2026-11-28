@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .lab-theme {
+    --lab-bg: 40 40% 97%;
+    --lab-lavender: 255 35% 66%;
+    --lab-sage: 140 18% 55%;
+    --lab-blue: 210 35% 62%;
+    --primary: 255 30% 58%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 255 30% 58%;
+    --chart-1: 255 35% 66%;
+    --chart-2: 140 18% 55%;
+    --chart-3: 210 35% 62%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lab-theme *, .lab-theme *::before, .lab-theme *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+  .font-script { font-family: 'Great Vibes', cursive; }
+  .font-hand { font-family: 'Caveat', cursive; }
+  .planner-paper { background-color: hsl(30 60% 97%); color: hsl(30 8% 14%); }
+  .planner-grid {
+    background-color: hsl(20 45% 95%);
+    background-image: linear-gradient(hsl(15 30% 85% / .5) 1px, transparent 1px), linear-gradient(90deg, hsl(15 30% 85% / .5) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .planner-dots {
+    background-color: hsl(20 45% 96%);
+    background-image: radial-gradient(hsl(15 25% 70% / .6) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .planner-tape { background: hsl(12 35% 78%); clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 3% 50%); }
+  .dark .lab-theme {
+    --lab-bg: 224 25% 8%;
+    --lab-lavender: 255 55% 75%;
+    --lab-sage: 145 35% 62%;
+    --lab-blue: 210 65% 72%;
+    --primary: 255 55% 72%;
+    --primary-foreground: 224 30% 10%;
+    --ring: 255 55% 72%;
+    --chart-1: 255 55% 75%;
+    --chart-2: 145 35% 62%;
+    --chart-3: 210 65% 72%;
+  }
+  .dark .planner-paper { background-color: hsl(var(--background)); color: hsl(var(--foreground)); }
+  .dark .planner-grid { background-color: hsl(224 25% 11%); background-image: linear-gradient(hsl(220 18% 28% / .55) 1px, transparent 1px), linear-gradient(90deg, hsl(220 18% 28% / .55) 1px, transparent 1px); }
+  .dark .planner-dots { background-color: hsl(224 25% 11%); background-image: radial-gradient(hsl(220 18% 38% / .7) 1px, transparent 1px); }
+  .planner-surface { background-color: hsl(20 45% 93%); }
+  .planner-subtle { background-color: hsl(20 45% 92%); }
+  .planner-progress-track { background-color: hsl(20 45% 90%); }
+  .planner-note { background-color: hsl(40 20% 90%); }
+  .dark .planner-surface, .dark .planner-subtle { background-color: hsl(var(--muted)); }
+  .dark .planner-progress-track, .dark .planner-note { background-color: hsl(var(--secondary)); }
+}
+
+@layer base {
+  :root {
+    /* Auto-restored theme variables */
+    --shadow-x: 0px;
+    --shadow-y: 1px;
+    --shadow-blur: 4px;
+    --shadow-spread: 0px;
+    --shadow-opacity: 0.2;
+    --shadow-color: #000000;
+    --shadow-2xs: var(--shadow-x) var(--shadow-y) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+    --shadow-md: calc(var(--shadow-x) * 2) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 3) calc(var(--shadow-spread) - 1px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+    --shadow-lg: calc(var(--shadow-x) * 4) calc(var(--shadow-y) * 4) calc(var(--shadow-blur) * 5) calc(var(--shadow-spread) - 3px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+    --shadow-xl: calc(var(--shadow-x) * 6) calc(var(--shadow-y) * 6) calc(var(--shadow-blur) * 7) calc(var(--shadow-spread) - 5px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+    --shadow-2xl: calc(var(--shadow-x) * 8) calc(var(--shadow-y) * 8) calc(max(0px, var(--shadow-blur) * 9 - 8px)) calc(var(--shadow-spread) - 12px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 250%), transparent);
+    --shadow: var(--shadow-md);
+
+    --background: 40 20% 98%;
+    --foreground: 30 8% 14%;
+    --muted: 40 14% 94%;
+    --muted-foreground: 30 5% 45%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 8% 14%;
+    --border: 36 12% 89%;
+    --input: 36 12% 87%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 8% 14%;
+    --primary: 158 32% 32%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 40 14% 94%;
+    --secondary-foreground: 30 8% 14%;
+    --accent: 152 24% 93%;
+    --accent-foreground: 158 32% 24%;
+    --destructive: 4 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 158 32% 40%;
+    --radius: 0.75rem;
+    --sidebar-background: 40 18% 96.5%;
+    --sidebar-foreground: 30 6% 30%;
+    --sidebar-primary: 158 32% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 24% 91%;
+    --sidebar-accent-foreground: 158 32% 22%;
+    --sidebar-border: 36 12% 89%;
+    --sidebar-ring: 158 32% 40%;
+    --chart-1: 158 32% 38%;
+    --chart-2: 32 70% 55%;
+    --chart-3: 205 40% 50%;
+    --chart-4: 350 45% 60%;
+    --chart-5: 45 70% 55%;
+    --font-sans: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --shadow-sm: 0 1px 2px 0 rgb(40 30 20 / 0.04);
+    --cat-1: 158 38% 40%;
+    --cat-2: 32 75% 50%;
+    --cat-3: 205 55% 48%;
+    --cat-4: 350 55% 55%;
+    --cat-5: 265 35% 55%;
+    --cat-6: 45 80% 45%;
+    --cat-7: 185 45% 40%;
+    --cat-8: 20 30% 45%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 215 20.2% 65.1%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --ring: 216 34% 17%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Focus Timer — native-feeling system typography, theme-aware surfaces and motion */
+.focus-timer-page {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  letter-spacing: -0.015em;
+}
+.timer-digits {
+  display: inline-block;
+  font-size: clamp(5.25rem, 14.5vw, 10rem);
+  font-weight: 520;
+  line-height: 1.04;
+  letter-spacing: -.068em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  text-shadow: 0 0 48px hsl(var(--foreground) / .035);
+  padding: .06em .02em .10em;
+  margin: .12em 0;
+}
+.timer-modebar {
+  display: inline-flex; align-items: center; gap: 3px; padding: 4px;
+  border: 1px solid hsl(var(--border)); border-radius: 999px;
+  background: hsl(var(--card) / .72); backdrop-filter: blur(18px);
+}
+.timer-mode {
+  min-width: 104px; border-radius: 999px; padding: 11px 20px;
+  color: hsl(var(--muted-foreground)); font-size: 13px; font-weight: 500;
+  transition: color .22s ease, background .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.timer-mode:hover { color: hsl(var(--foreground)); background: hsl(var(--muted) / .65); }
+.timer-mode:active { transform: scale(.97); }
+.timer-mode-active {
+  color: hsl(var(--foreground)); background: hsl(var(--muted));
+  box-shadow: inset 0 0 0 1px hsl(var(--border) / .7), 0 2px 10px rgb(0 0 0 / .04);
+}
+.timer-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid hsl(var(--border)); border-radius: 999px; padding: 10px 15px;
+  color: hsl(var(--muted-foreground)); font-size: 12px; transition: all .2s ease;
+}
+.timer-chip:hover { border-color: hsl(var(--primary) / .35); background: hsl(var(--muted) / .7); color: hsl(var(--foreground)); }
+.timer-primary-button, .timer-secondary-button {
+  display: inline-flex; min-height: 58px; flex: 1; align-items: center; justify-content: center; gap: 10px;
+  border-radius: 999px; font-size: 15px; font-weight: 600;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.timer-primary-button { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); box-shadow: 0 4px 24px hsl(var(--foreground) / .04); }
+.timer-primary-button:hover { opacity: .92; box-shadow: 0 8px 28px hsl(var(--foreground) / .07); transform: translateY(-1px); }
+.timer-primary-button:active, .timer-secondary-button:active, .timer-icon-button:active { transform: scale(.97); }
+.timer-secondary-button { border: 1px solid hsl(var(--border)); color: hsl(var(--foreground)); background: hsl(var(--card) / .4); }
+.timer-secondary-button:hover { background: hsl(var(--muted) / .7); border-color: hsl(var(--primary) / .25); }
+.timer-icon-button {
+  display: flex; height: 48px; width: 48px; align-items: center; justify-content: center;
+  border: 1px solid hsl(var(--border)); border-radius: 50%; color: hsl(var(--muted-foreground)); transition: all .2s ease;
+}
+.timer-icon-button:hover { background: hsl(var(--muted)); color: hsl(var(--foreground)); }
+.timer-preset { border: 1px solid hsl(var(--border)); border-radius: 999px; padding: 8px 13px; color: hsl(var(--muted-foreground)); font-size: 11px; transition: all .2s ease; }
+.timer-preset:hover { color: hsl(var(--foreground)); border-color: hsl(var(--primary) / .35); background: hsl(var(--muted) / .6); }
+.timer-preset-active { color: hsl(var(--foreground)); border-color: hsl(var(--primary) / .3); background: hsl(var(--muted)); }
+.timer-footer-item {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px;
+  padding: 11px 15px; color: hsl(var(--muted-foreground)); font-size: 12px;
+  transition: color .2s ease, background .2s ease;
+}
+.timer-footer-item:hover, .timer-footer-item-active { color: hsl(var(--foreground)); background: hsl(var(--muted)); }
+.timer-glow { animation: timer-glow-drift 12s ease-in-out infinite alternate; }
+@keyframes timer-glow-drift {
+  from { opacity: .55; transform: translate(-50%, -48%) scale(.95); }
+  to { opacity: .9; transform: translate(-50%, -52%) scale(1.06); }
+}
+@media (max-width: 640px) {
+  .timer-digits { font-size: clamp(3.7rem, 16vw, 6rem); }
+  .timer-mode { min-width: 0; padding: 10px 12px; font-size: 12px; }
+  .timer-footer-item { padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timer-glow { animation: none; }
+  .focus-timer-page *, .focus-timer-page *::before, .focus-timer-page *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Responsive foundation: keep narrow screens inside the viewport without
+   removing intentional local scrolling from data grids and tables. */
+html { min-width: 320px; scroll-padding-top: 5rem; }
+body { min-width: 320px; overflow-x: clip; }
+#root { min-height: 100%; min-width: 0; }
+img, svg, video, canvas { max-width: 100%; }
+button, input, select, textarea { touch-action: manipulation; }
+:where(button, [role="button"], a, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(input, select, textarea) { max-width: 100%; }
+:where(input, select, textarea):focus-visible, :where(button, a, [role="button"]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.mobile-bottom-nav { display: none; }
+
+@media (max-width: 1023px) {
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 45;
+    inset-inline: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid hsl(var(--border) / .85);
+    background: hsl(var(--background) / .94);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+  .mobile-bottom-nav-item {
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 12px;
+    color: hsl(var(--muted-foreground));
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.1;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+  }
+  .mobile-bottom-nav-item-active {
+    color: hsl(var(--primary));
+    background: hsl(var(--primary) / .09);
+  }
+  main { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 640px) {
+  /* Keep controls readable and prevent iOS auto-zoom when forms receive focus. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select, textarea { font-size: 16px; }
+  .timer-modebar { max-width: 100%; }
+  .timer-mode { flex: 1 1 0; white-space: nowrap; }
+  .focus-timer-page { min-height: calc(100dvh - 4rem); }
+  .focus-timer-page .timer-digits { max-width: 100%; }
+  [role="dialog"] { max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
+  .mobile-bottom-nav-item { min-height: 46px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  .mobile-bottom-nav { padding-top: 3px; padding-bottom: calc(3px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-bottom-nav-item { min-height: 38px; gap: 2px; }
+}
